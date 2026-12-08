@@ -1,0 +1,28 @@
+# Archivos fuente originales (no se suben a Vercel)
+ambiente.jpg
+ambiente2.jpg
+cantante1.jpg
+cantante2.jpg
+cliente1.jpg
+cliente2.jpg
+cliente3.jpg
+cliente4.jpg
+modelo1.jpg
+modelo2.jpg
+modelo3.jpg
+modelo4.jpg
+modelo5.jpg
+favicon.PNG
+var69.md
+
+# Sistema y temporales
+.DS_Store
+Thumbs.db
+*.log
+
+# Repositorio y metadatos locales
+.git/
+.gitignore
+.gitattributes
+.vercel/
+README.md
