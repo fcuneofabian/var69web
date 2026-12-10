@@ -2795,6 +2795,10 @@ body.nav-open {
     margin-top: 0;
   }
 
+  .ambiente-grid .media:nth-child(4) img {
+    object-position: center 35%;
+  }
+
   .orquesta-media {
     aspect-ratio: 1 / 1.05;
   }
