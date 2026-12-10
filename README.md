@@ -2,7 +2,7 @@
 
 Sitio web estático de una sola página para **EL VAR 69 RESTOBAR** (Av. Chinchaysuyo 1103, La Victoria, Chiclayo, Lambayeque, Perú).
 
-Construido con HTML, CSS y JavaScript sin dependencias, sin proceso de compilación y sin recursos externos (fuentes, CDN, mapas embebidos). Funciona abriendo `index.html` o sirviéndolo con cualquier servidor web.
+Construido con HTML, CSS y JavaScript sin dependencias ni proceso de compilación. El único recurso externo es el mapa interactivo de Google Maps de la sección Ubicación. Funciona abriendo `index.html` o sirviéndolo con cualquier servidor web.
 
 ---
 
@@ -15,10 +15,10 @@ var69web/
 │   └── styles.css          Todo el sistema visual y responsive
 ├── js/
 │   ├── config.js           Datos del negocio y enlaces configurables
-│   ├── data.js             Cartelera, promociones y testimonios editables
+│   ├── data.js             Cartelera y promociones editables
 │   └── main.js             Navegación, reveal, carrusel, reservas
 ├── assets/
-│   ├── img/                Fotografías optimizadas (13 fotos + og-var69.jpg)
+│   ├── img/                Fotografías optimizadas (12 visibles, 1 sin uso + og-var69.jpg)
 │   ├── logo/               Logo original para el header
 │   └── icons/              Favicons y iconos de la PWA
 ├── tools/
@@ -60,7 +60,8 @@ También se puede abrir `index.html` directamente en el navegador, aunque se rec
 | `whatsapp`       | Vacío         | Pegar el número real en formato internacional, solo dígitos. Ejemplo: `"51987654321"` |
 | `hours`          | Vacío         | Escribir el horario confirmado. Si queda vacío, la web muestra “Por confirmar” |
 | `socials`        | Vacíos        | Pegar las URL completas de Instagram, Facebook y TikTok. Las vacías no se muestran |
-| `mapsUrl`        | Enlace de búsqueda | Verificar el pin exacto del local y reemplazar por el enlace definitivo |
+| `mapsUrl`        | Enlace de búsqueda | Apunta a la dirección del local; cambiarlo solo si cambia la ubicación |
+| `directionsUrl`  | Coordenadas exactas | URL del botón “Cómo llegar”; se actualiza si cambia el local |
 
 Mientras `whatsapp` esté vacío:
 
@@ -68,18 +69,28 @@ Mientras `whatsapp` esté vacío:
 - La solicitud de reserva se puede **copiar** y compartir manualmente por el canal oficial.
 - La web no inventa un número ni afirma que la reserva fue enviada.
 
-### 2. Cartelera, promociones y testimonios — `js/data.js`
+### 2. Cartelera y promociones — `js/data.js`
 
 - **Eventos:** los 4 eventos actuales son **contenido de referencia**. No tienen fecha confirmada y la interfaz los marca como “Referencial / por confirmar”. Para publicar uno real:
   - colocar `date: "2026-12-31"` (formato ISO),
   - cambiar `reference: false`,
   - actualizar `title`, `description`, `category` y `filter`.
 - **Promociones:** el arreglo está vacío a propósito. La sección muestra un estado “En preparación”. Agregar solo promociones vigentes, con precio y condiciones confirmadas.
-- **Testimonios:** el arreglo está vacío a propósito. No agregar testimonios, nombres, puntuaciones ni fuentes sin autorización.
 
 ### 3. Redes sociales e integración de Instagram
 
 La sección Comunidad usa fotografías locales autorizadas. La nota de la sección aclara que la integración con Instagram se habilitará cuando exista una API o proveedor autorizado. No se simula una conexión real.
+
+### 4. Mapa y ubicación — Google Maps
+
+La sección **Ubicación** usa un iframe público de Google Maps. No requiere API key ni facturación.
+
+- El mapa está definido directamente en `index.html` con la URL de inserción de Google Maps.
+- `CONFIG.mapsUrl` controla el enlace “Ver en Google Maps” del footer.
+- `CONFIG.directionsUrl` controla el botón “Cómo llegar” y apunta a las coordenadas exactas del local.
+- El iframe usa `loading="lazy"`, así que solo se carga cuando el usuario se acerca a la sección.
+- Si cambia la dirección o el pin: reemplaza el `src` del iframe en `index.html` y actualiza ambas URL en `js/config.js`.
+- El mapa genera solicitudes a Google. Es el único recurso externo del sitio.
 
 ---
 
@@ -109,9 +120,10 @@ Cada fotografía se muestra **una sola vez** en la página. La distribución act
 | `orquesta-01.jpg`, `orquesta-02.jpg` | La 69 Orquesta |
 | `despecho-noche.jpg` | El despecho |
 | `comunidad-01.jpg`, `comunidad-02.jpg`, `comunidad-03.jpg` | Comunidad |
-| `testimonio-noche.jpg` | Testimonios |
 | `cierre-noche.jpg` | Cierre |
 | `og-var69.jpg` | Solo metadatos Open Graph (no visible en la página) |
+
+`testimonio-noche.jpg` ya no se muestra en la página. Se conserva en `assets/img/` como archivo sin uso para no eliminar material original.
 
 El logo se usa **solo en el header**. El footer utiliza un wordmark tipográfico para no repetir la imagen.
 
@@ -136,6 +148,7 @@ El validador comprueba que cada ruta exista con la misma combinación de mayúsc
 - Carrusel con flechas, indicadores, teclado y scroll táctil.
 - `prefers-reduced-motion` respetado en CSS y en los desplazamientos de JavaScript.
 - Imágenes con `width`/`height` para evitar saltos de layout y `loading="lazy"` fuera del hero.
+- El mapa de Google tiene `title`, `loading="lazy"` y un enlace alternativo de ruta.
 - Sin fuentes externas: se usan pilas del sistema (`Haettenschweiler`/`Arial Narrow`/`Impact` para display y `Segoe UI`/system-ui para texto).
 
 ---
@@ -159,6 +172,8 @@ El sitio es 100 % estático: no requiere build, dependencias ni funciones server
 
 - `X-Content-Type-Options`, `X-Frame-Options` y `Referrer-Policy` para todas las respuestas.
 - `Cache-Control: public, max-age=0, must-revalidate` para `assets/`, `css/`, `js/` y el manifest. Así el navegador revalida y **no se queda con una imagen o estilo antiguo** después de un nuevo deploy.
+
+`X-Frame-Options: SAMEORIGIN` protege a este sitio de ser embebido en otra página; **no impide** mostrar el iframe de Google Maps dentro de la sección Ubicación.
 
 ### Problemas de imágenes en Vercel
 
@@ -190,7 +205,7 @@ Formato: `https://tu-dominio/assets/img/og-var69.jpg`.
 
 Recomendaciones finales:
 
-1. Verificar el pin de Google Maps y el número de WhatsApp antes de anunciar el sitio.
+1. Verificar que el mapa cargue en producción y confirmar el número de WhatsApp antes de anunciar el sitio.
 2. Mantener `robots.txt` y `site.webmanifest` en la raíz.
 3. Si se usa un dominio propio, añadirlo en Vercel y actualizar las URLs absolutas anteriores.
 
@@ -205,6 +220,6 @@ Recomendaciones finales:
 - Redes sociales: **pendientes** (editables en `js/config.js`).
 - Eventos: **contenido de referencia**, no fechas reales.
 - Promociones: **sin datos confirmados**.
-- Testimonios: **sin datos confirmados**.
+- Mapa: **iframe de Google Maps configurado con el pin exacto del local**.
 
-No se deben publicar fechas, precios, horarios, teléfonos, redes ni testimonios inventados.
+No se deben publicar fechas, precios, horarios, teléfonos, redes ni datos inventados.

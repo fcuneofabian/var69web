@@ -28,7 +28,11 @@ window.VAR69_CONFIG = {
     tiktok: "",
   },
 
-  /* Enlace de Google Maps. Verifica el pin antes de publicar. */
+  /* Enlace de Google Maps para "Ver en Google Maps" en el footer. */
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Av.%20Chinchaysuyo%201103%2C%20La%20Victoria%2C%20Chiclayo%2C%20Lambayeque%2C%20Per%C3%BA",
+
+  /* Enlace del botón "Cómo llegar". Usa las coordenadas exactas del local. */
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=-6.78757099320951%2C-79.84490152500479",
 };

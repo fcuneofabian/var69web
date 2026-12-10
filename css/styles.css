@@ -1780,119 +1780,78 @@ body.nav-open {
   line-height: 1.7;
 }
 
-/* ----------------------- Testimonios --------------------- */
-.testimonials {
-  border-top: 1px solid var(--line);
-  background: var(--ink-2);
-}
-
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: center;
-}
-
-.testimonial-photo {
+/* ------------------------ Ubicación ---------------------- */
+.location {
   position: relative;
-  max-width: 440px;
-  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 85% 8%, rgba(0, 223, 240, 0.08), transparent 34%),
+    var(--ink-2);
 }
 
-.testimonial-photo img {
+.location .section-head {
+  margin-bottom: clamp(2rem, 4vw, 3.2rem);
+}
+
+.map-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(0, 223, 240, 0.28);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.map-frame iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
+  border: 0;
 }
 
-.testimonial-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 60%, rgba(5, 9, 15, 0.78) 100%);
+.location-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.4rem;
 }
 
-.testimonial-photo figcaption {
-  position: absolute;
-  left: 1.2rem;
-  bottom: 1rem;
-  z-index: 1;
-  color: var(--cream);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.testimonial-copy .section-title {
-  max-width: 15ch;
-}
-
-.testimonial-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.1rem;
-  margin-top: clamp(1.8rem, 4vw, 2.6rem);
-  padding: clamp(1.4rem, 3vw, 2rem);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--amber);
-  background: rgba(19, 26, 39, 0.65);
-}
-
-.testimonial-empty blockquote {
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
-  letter-spacing: 0.01em;
-  line-height: 1.02;
-  text-transform: uppercase;
-  color: var(--cream);
-}
-
-.testimonial-empty p {
-  max-width: 48ch;
+.location-address {
   color: var(--muted);
   font-size: 0.9rem;
-  line-height: 1.7;
+  font-style: normal;
+  line-height: 1.65;
 }
 
-.testimonial-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 0 0 min(86vw, 460px);
-  min-height: 300px;
-  padding: 1.7rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  scroll-snap-align: start;
-}
-
-.testimonial-card blockquote {
-  font-family: var(--display);
-  font-size: 1.7rem;
-  line-height: 1.06;
+.location-address strong {
+  color: var(--cream);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.testimonial-card footer {
-  margin-top: 1.5rem;
-  color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.testimonial-card .testimonial-source {
+.location-address__label {
   display: block;
-  margin-top: 0.3rem;
+  margin-bottom: 0.35rem;
   color: var(--muted-2);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.location-note {
+  margin-top: 0.45rem;
+  color: var(--muted-2);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.location-footer .btn {
+  justify-self: end;
 }
 
 /* ------------------------- Contacto ---------------------- */
@@ -2592,8 +2551,7 @@ body.nav-open {
     margin-top: 2.5rem;
   }
 
-  .contact-grid,
-  .testimonial-grid {
+  .contact-grid {
     gap: clamp(2rem, 4vw, 3.5rem);
   }
 }
@@ -2658,22 +2616,18 @@ body.nav-open {
     padding: 1.3rem;
   }
 
-  .testimonial-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .testimonial-photo {
-    max-width: 100%;
-    aspect-ratio: 16 / 10;
-  }
-
-  .testimonial-photo img {
-    object-position: center 28%;
-  }
-
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .location-footer {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .location-footer .btn {
+    justify-self: stretch;
+    width: 100%;
   }
 
   .contact-copy .section-title {
@@ -2843,6 +2797,10 @@ body.nav-open {
 
   .community-note {
     margin-top: 1.8rem;
+  }
+
+  .map-frame {
+    aspect-ratio: 4 / 3;
   }
 
   .closing__media {

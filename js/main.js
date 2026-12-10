@@ -8,7 +8,7 @@
   "use strict";
 
   var CONFIG = window.VAR69_CONFIG || {};
-  var DATA = window.VAR69_DATA || { events: [], promotions: [], testimonials: [] };
+  var DATA = window.VAR69_DATA || { events: [], promotions: [] };
   var body = document.body;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var scrollBehavior = function () {
@@ -483,43 +483,6 @@
       '<div class="promo-grid">' + promotions.map(promoCard).join("") + "</div>";
   }
 
-  /* --------------------- Testimonios ----------------------- */
-  function testimonialCard(item) {
-    var rating = "";
-    if (item.rating && item.source) {
-      rating =
-        '<div class="promo-card__meta" aria-label="Valoración: ' +
-        escapeHtml(item.rating) +
-        ' de 5"><span>' +
-        "★".repeat(Math.min(5, Number(item.rating) || 0)) +
-        "</span></div>";
-    }
-    return (
-      '<article class="testimonial-card">' +
-      "<blockquote>“" +
-      escapeHtml(item.quote) +
-      "”</blockquote>" +
-      "<footer>— " +
-      escapeHtml(item.author || "Cliente VAR 69") +
-      (item.source ? '<span class="testimonial-source">' + escapeHtml(item.source) + "</span>" : "") +
-      rating +
-      "</footer></article>"
-    );
-  }
-
-  function initTestimonials() {
-    var region = $("#testimonials-region");
-    if (!region) return;
-    var testimonials = Array.isArray(DATA.testimonials) ? DATA.testimonials : [];
-    if (!testimonials.length) return;
-
-    region.innerHTML = carouselMarkup(
-      testimonials.map(testimonialCard).join(""),
-      "Testimonios de clientes de EL VAR 69"
-    );
-    initCarousel($("[data-carousel]", region));
-  }
-
   /* -------------------- Configuración ---------------------- */
   function applyConfig() {
     var hours = (CONFIG.hours || "").trim();
@@ -534,6 +497,12 @@
     if (CONFIG.mapsUrl) {
       $$("[data-map-link]").forEach(function (link) {
         link.href = CONFIG.mapsUrl;
+      });
+    }
+
+    if (CONFIG.directionsUrl) {
+      $$("[data-directions-link]").forEach(function (link) {
+        link.href = CONFIG.directionsUrl;
       });
     }
 
@@ -805,7 +774,6 @@
     initReveal();
     initEvents();
     initPromotions();
-    initTestimonials();
     initReservation();
   }
 

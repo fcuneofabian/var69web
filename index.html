@@ -43,6 +43,7 @@
       "addressRegion": "Chiclayo, Lambayeque",
       "addressCountry": "PE"
     },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=-6.78757099320951%2C-79.84490152500479",
     "image": "assets/img/og-var69.jpg"
   }
   </script>
@@ -63,6 +64,7 @@
           <li><a href="#eventos" data-navlink>Eventos</a></li>
           <li><a href="#promociones" data-navlink>Promociones</a></li>
           <li><a href="#comunidad" data-navlink>Comunidad</a></li>
+          <li><a href="#ubicacion" data-navlink>Ubicación</a></li>
           <li><a href="#contacto" data-navlink>Contacto</a></li>
         </ul>
       </nav>
@@ -83,6 +85,7 @@
           <li><a href="#eventos" data-navlink><span>03</span> Eventos</a></li>
           <li><a href="#promociones" data-navlink><span>04</span> Promociones</a></li>
           <li><a href="#comunidad" data-navlink><span>06</span> Comunidad</a></li>
+          <li><a href="#ubicacion" data-navlink><span>07</span> Ubicación</a></li>
           <li><a href="#contacto" data-navlink><span>08</span> Contacto</a></li>
         </ul>
         <button type="button" class="btn btn--primary" data-reserve>Reserva tu mesa</button>
@@ -354,27 +357,49 @@
       </div>
     </section>
 
-    <!-- ===================== TESTIMONIOS ===================== -->
-    <section class="section testimonials" id="testimonios" aria-labelledby="testimonios-title">
-      <div class="container testimonial-grid">
-        <figure class="testimonial-photo" data-reveal>
-          <img src="assets/img/testimonio-noche.jpg" width="1200" height="1800" alt="Noche en EL VAR 69" loading="lazy" decoding="async" />
-          <figcaption>Una noche más en VAR 69</figcaption>
-        </figure>
-
-        <div class="testimonial-copy">
-          <p class="kicker" data-reveal><span class="kicker__num">07</span><span class="kicker__line" aria-hidden="true"></span>Testimonios</p>
-          <h2 class="section-title" id="testimonios-title" data-reveal>
-            La experiencia la cuentan <em>los que ya vinieron</em>.
+    <!-- ===================== UBICACIÓN ===================== -->
+    <section class="section location" id="ubicacion" aria-labelledby="ubicacion-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker" data-reveal><span class="kicker__num">07</span><span class="kicker__line" aria-hidden="true"></span>Ubicación</p>
+          <h2 class="section-title" id="ubicacion-title" data-reveal>
+            Encuéntranos en <em>Chinchaysuyo 1103</em>.
           </h2>
-          <div id="testimonials-region" data-reveal>
-            <div class="testimonial-empty">
-              <span class="chip chip--pending">Contenido pendiente</span>
-              <blockquote>Los testimonios se publicarán aquí solo con autorización de sus autores.</blockquote>
-              <p>No inventamos experiencias ni puntuaciones. Si ya viviste una noche en VAR 69 y quieres compartirla, escríbenos.</p>
-              <a class="btn btn--ghost" href="#contacto">Quiero compartir mi experiencia</a>
-            </div>
+          <p class="section-lede" data-reveal>
+            La Victoria, Chiclayo. Abre el mapa y traza tu ruta.
+          </p>
+        </header>
+
+        <div class="map-frame" data-reveal>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.8543610937168!2d-79.84490152500479!3d-6.78757099320951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x904cef004df01d87%3A0x7b8a995ae0a2c3f9!2sEl%20Var%2069!5e0!3m2!1ses!2spe!4v1796936535926!5m2!1ses!2spe"
+            title="Mapa de ubicación de EL VAR 69 RESTOBAR"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+
+        <div class="location-footer" data-reveal>
+          <div class="location-address">
+            <span class="location-address__label">Dirección</span>
+            <p>
+              <strong>EL VAR 69 RESTOBAR</strong><br />
+              Av. Chinchaysuyo 1103 · La Victoria<br />
+              Chiclayo · Lambayeque
+            </p>
+            <p class="location-note">El mapa se carga desde Google Maps.</p>
           </div>
+
+          <a
+            class="btn btn--primary"
+            data-directions-link
+            href="https://www.google.com/maps/dir/?api=1&amp;destination=-6.78757099320951%2C-79.84490152500479"
+            target="_blank"
+            rel="noopener noreferrer">
+            Cómo llegar
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -383,7 +408,7 @@
     <section class="section contact" id="contacto" aria-labelledby="contacto-title">
       <div class="container contact-grid">
         <div class="contact-copy">
-          <p class="kicker" data-reveal><span class="kicker__num">08</span><span class="kicker__line" aria-hidden="true"></span>Ubicación &amp; contacto</p>
+          <p class="kicker" data-reveal><span class="kicker__num">08</span><span class="kicker__line" aria-hidden="true"></span>Contacto</p>
           <h2 class="section-title" id="contacto-title" data-reveal>Nos vemos<br /> en <em>VAR 69</em>.</h2>
           <p class="section-lede" data-reveal>
             Av. Chinchaysuyo 1103, La Victoria, Chiclayo. La música empieza cuando llegas.
@@ -423,14 +448,10 @@
           </div>
 
           <div class="contact-actions">
-            <a class="btn btn--primary" data-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Chinchaysuyo%201103%2C%20La%20Victoria%2C%20Chiclayo%2C%20Lambayeque%2C%20Per%C3%BA" target="_blank" rel="noopener noreferrer">
-              Cómo llegar
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" /></svg>
-            </a>
             <a class="btn btn--ghost" data-whatsapp-contact hidden target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
             <button type="button" class="btn btn--ghost" data-reserve>Reserva tu mesa</button>
           </div>
-          <p class="contact-fineprint">La solicitud de reserva queda pendiente de confirmación por el establecimiento. Verifica el punto exacto del local en Google Maps.</p>
+          <p class="contact-fineprint">La solicitud de reserva queda pendiente de confirmación por el establecimiento. El mapa y la ruta están en la sección Ubicación.</p>
         </div>
       </div>
     </section>
@@ -468,6 +489,7 @@
           <li><a href="#eventos">Eventos</a></li>
           <li><a href="#promociones">Promociones</a></li>
           <li><a href="#comunidad">Comunidad</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>

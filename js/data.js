@@ -1,7 +1,7 @@
 /* =========================================================
    EL VAR 69 RESTOBAR — Datos editables
-   Agrega eventos, promociones y testimonios reales cuando estén
-   confirmados. Todo lo que esté vacío se muestra como pendiente.
+   Agrega eventos y promociones reales cuando estén confirmados.
+   Todo lo que esté vacío se muestra como pendiente.
    ========================================================= */
 
 window.VAR69_DATA = {
@@ -88,17 +88,4 @@ window.VAR69_DATA = {
      }
      ------------------------------------------------------- */
   promotions: [],
-
-  /* -------------------------------------------------------
-     TESTIMONIOS
-     No inventes testimonios, nombres, puntuaciones ni fuentes.
-     Ejemplo:
-     {
-       quote: "Texto autorizado por el cliente.",
-       author: "Nombre o iniciales autorizadas",
-       source: "Google / Instagram / Facebook",
-       rating: 5
-     }
-     ------------------------------------------------------- */
-  testimonials: [],
 };
