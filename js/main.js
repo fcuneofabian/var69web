@@ -196,6 +196,109 @@
     });
   }
 
+  /* --------------------- Hero media ------------------------ */
+  function initHeroMedia() {
+    var container = $("[data-hero-media]");
+    if (!container) return;
+
+    var base = $("[data-hero-base]", container);
+    var video = $("[data-hero-video]", container);
+    var images = String(container.getAttribute("data-hero-images") || "")
+      .split(",")
+      .map(function (item) { return item.trim(); })
+      .filter(Boolean);
+
+    var index = Math.max(0, images.indexOf(base && base.getAttribute("src")));
+    var timer = null;
+    var slideshowStarted = false;
+    var finished = false;
+
+    function stopSlideshow() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function showImage(src) {
+      if (!base || !src) return;
+      base.classList.remove("is-active");
+      window.setTimeout(function () {
+        base.src = src;
+        base.classList.add("is-active");
+      }, 420);
+    }
+
+    function startSlideshow() {
+      if (slideshowStarted || images.length < 2) return;
+      slideshowStarted = true;
+      timer = window.setInterval(function () {
+        if (document.hidden) return;
+        index = (index + 1) % images.length;
+        showImage(images[index]);
+      }, 6000);
+    }
+
+    function hideVideo() {
+      if (!video) return;
+      video.classList.add("is-hidden");
+      video.pause();
+    }
+
+    function finishHero() {
+      if (finished) return;
+      finished = true;
+      hideVideo();
+      startSlideshow();
+    }
+
+    if (!video || reduceMotion.matches) {
+      hideVideo();
+      if (!reduceMotion.matches) startSlideshow();
+      return;
+    }
+
+    var fallback = window.setTimeout(finishHero, 12000);
+
+    video.addEventListener("playing", function () {
+      container.classList.add("is-video-playing");
+      window.clearTimeout(fallback);
+    });
+
+    video.addEventListener("ended", function () {
+      window.clearTimeout(fallback);
+      finishHero();
+    });
+
+    video.addEventListener("error", function () {
+      window.clearTimeout(fallback);
+      finishHero();
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!video || finished) return;
+      if (document.hidden) {
+        video.pause();
+      } else {
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () { finishHero(); });
+        }
+      }
+    });
+
+    try {
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () { finishHero(); });
+      }
+    } catch (error) {
+      finishHero();
+    }
+
+    window.addEventListener("pagehide", stopSlideshow);
+  }
+
   /* --------------------- Parallax hero --------------------- */
   function initParallax() {
     var media = $(".hero-media");
@@ -384,7 +487,7 @@
       '<div class="event-card__footer">' +
       '<button type="button" class="event-card__cta" data-reserve data-event="' +
       escapeHtml(event.title) +
-      '">Consultar ' +
+      '">Reservar ' +
       ICONS.arrow +
       "</button>" +
       '<span class="event-card__index" aria-hidden="true">' +
@@ -468,7 +571,7 @@
       metaBlock +
       '<button type="button" class="btn btn--dark btn--small" data-reserve data-event="' +
       escapeHtml(promo.title) +
-      '">Consultar</button>' +
+      '">Reservar</button>' +
       "</div></article>"
     );
   }
@@ -769,6 +872,7 @@
     initHeader();
     initMobileNav();
     initScrollSpy();
+    initHeroMedia();
     initParallax();
     applyConfig();
     initReveal();

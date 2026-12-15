@@ -40,7 +40,7 @@ const exact = new Set(files);
 const byLower = new Map(files.map((file) => [file.toLowerCase(), file]));
 
 const assetRefs = new Map();
-const ASSET_RE = /\.(?:png|jpe?g|webp|avif|gif|svg|ico|webmanifest|html|css|js)$/i;
+const ASSET_RE = /\.(?:png|jpe?g|webp|avif|gif|svg|ico|webmanifest|html|css|js|mp4|webm|mov)$/i;
 
 function addRef(url, from) {
   const clean = url.trim().split(/[?#]/)[0];
@@ -51,8 +51,9 @@ function addRef(url, from) {
 
 for (const source of ["index.html", "css/styles.css", "js/config.js", "js/data.js", "js/main.js"]) {
   const text = read(source);
-  for (const match of text.matchAll(/(?:src|href|content)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
-    addRef(match[1] || match[2] || "", source);
+  for (const match of text.matchAll(/(?:src|href|content|poster|data-hero-images)\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
+    const value = match[1] || match[2] || "";
+    value.split(",").forEach((part) => addRef(part, source));
   }
 }
 
@@ -101,6 +102,12 @@ function imageSize(relative) {
 const html = read("index.html");
 const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
 const seen = new Map();
+const heroSlideImages = new Set(
+  String(/data-hero-images\s*=\s*["']([^"']+)["']/i.exec(html)?.[1] || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+);
 
 for (const tag of images) {
   const src = /\bsrc\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1];
@@ -116,8 +123,8 @@ for (const tag of images) {
   if (!width || !height) problems.push(`<img> sin width/height: ${src}`);
 
   const previous = seen.get(src);
-  if (previous) problems.push(`Imagen repetida en la página: ${src}`);
-  else seen.set(src, true);
+  if (previous && !heroSlideImages.has(src)) problems.push(`Imagen repetida en la página: ${src}`);
+  if (!previous) seen.set(src, true);
 
   if (exact.has(src) && width && height) {
     const real = imageSize(src);
@@ -126,6 +133,18 @@ for (const tag of images) {
         `Dimensiones distintas en ${src}: HTML ${width}x${height}, archivo ${real.width}x${real.height}`
       );
     }
+  }
+}
+
+const videoSources = [...html.matchAll(/<source\b[^>]*src\s*=\s*["']([^"']+)["'][^>]*>/gi)]
+  .map((match) => match[1])
+  .filter((src) => /\.(mp4|webm|mov)$/i.test(src));
+
+for (const video of videoSources) {
+  const file = path.join(root, video);
+  if (fs.existsSync(file)) {
+    const sizeMb = fs.statSync(file).size / (1024 * 1024);
+    if (sizeMb > 12) warnings.push(`Video pesado (${sizeMb.toFixed(1)} MB): ${video}. Recomendado <= 8 MB para la portada.`);
   }
 }
 

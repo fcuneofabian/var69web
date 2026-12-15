@@ -71,10 +71,13 @@ Mientras `whatsapp` esté vacío:
 
 ### 2. Cartelera y promociones — `js/data.js`
 
-- **Eventos:** los 4 eventos actuales son **contenido de referencia**. No tienen fecha confirmada y la interfaz los marca como “Referencial / por confirmar”. Para publicar uno real:
-  - colocar `date: "2026-12-31"` (formato ISO),
-  - cambiar `reference: false`,
-  - actualizar `title`, `description`, `category` y `filter`.
+- **Eventos:**
+  - **La 69 en vivo** y **Tardeo salsero** tienen horario confirmado (`dateLabel`) y días (`dayLabel`).
+  - **Noche de celebración** queda como contenido referencial hasta confirmar fecha.
+  - Para publicar una fecha especial con día exacto:
+    - colocar `date: "2026-12-31"` (formato ISO),
+    - cambiar `reference: false`,
+    - actualizar `title`, `description`, `category` y `filter`.
 - **Promociones:** el arreglo está vacío a propósito. La sección muestra un estado “En preparación”. Agregar solo promociones vigentes, con precio y condiciones confirmadas.
 
 ### 3. Redes sociales e integración de Instagram
@@ -109,16 +112,16 @@ El texto deja claro en todo momento que **no es una reserva confirmada**.
 
 ---
 
-## Fotografías: regla de uso único
+## Fotografías y video: regla de uso
 
-Cada fotografía se muestra **una sola vez** en la página. La distribución actual es:
+Cada fotografía se muestra **una sola vez** en la página, con una excepción: la portada puede reutilizar fotos solo para el pase automático.
 
 | Imagen | Sección |
 | ------ | ------- |
-| `hero-noche.jpg` | Hero |
-| `ambiente-salon.jpg`, `ambiente-01.jpg`, `ambiente-02.jpg`, `ambiente-03.jpg` | El ambiente |
+| `hero-noche.jpg` | Portada (video + pase automático) |
+| `ambiente-salon.jpg`, `ambiente-01.jpg`, `ambiente-02.jpg`, `ambiente-03.jpg` | El ambiente (`ambiente-salon` también puede entrar al pase de portada) |
 | `orquesta-01.jpg`, `orquesta-02.jpg` | La 69 Orquesta |
-| `despecho-noche.jpg` | El despecho |
+| `despecho-noche.jpg` | El despecho (también puede entrar al pase de portada) |
 | `comunidad-01.jpg`, `comunidad-02.jpg`, `comunidad-03.jpg` | Comunidad |
 | `cierre-noche.jpg` | Cierre |
 | `og-var69.jpg` | Solo metadatos Open Graph (no visible en la página) |
@@ -127,15 +130,23 @@ Cada fotografía se muestra **una sola vez** en la página. La distribución act
 
 El logo se usa **solo en el header**. El footer utiliza un wordmark tipográfico para no repetir la imagen.
 
-Si se reemplaza una foto:
+### Portada (video + fotos)
 
-1. Optimizarla (JPG/WebP, lado mayor recomendado 1600–2000 px).
-2. Colocarla en `assets/img/`, siempre en **minúsculas y sin espacios**.
-3. Actualizar el `src`, `width` y `height` en `index.html`.
-4. No reutilizar la misma imagen en otra sección.
+- El video de portada se carga desde `assets/video/hero.mp4`.
+- Se reproduce una sola vez, sin audio (`muted`) y sin controles.
+- Al terminar el video, inicia un pase automático de fotos cada 6 segundos.
+- Las fotos del pase se definen en `index.html` con `data-hero-images="..."`.
+- Si el video falla, no puede reproducirse o el usuario tiene movimiento reducido activado, la portada cae a foto estática o pase simple sin romper la página.
+
+Si se reemplaza una foto o el video:
+
+1. Optimizar el archivo antes de subirlo.
+2. Colocarlo en `assets/img/` o `assets/video/`, siempre en **minúsculas y sin espacios**.
+3. Actualizar el `src`, `poster`, `data-hero-images`, `width` y `height` en `index.html` cuando corresponda.
+4. No reutilizar una misma foto en secciones distintas fuera del pase de portada.
 5. Ejecutar `node tools/check-assets.mjs` antes de hacer commit.
 
-El validador comprueba que cada ruta exista con la misma combinación de mayúsculas/minúsculas (Vercel usa Linux y distingue mayúsculas), que no haya espacios ni backslashes, que las dimensiones del HTML coincidan con el archivo y que ninguna foto visible se repita.
+El validador comprueba que cada ruta exista con la misma combinación de mayúsculas/minúsculas (Vercel usa Linux y distingue mayúsculas), que no haya espacios ni backslashes, que las dimensiones del HTML coincidan con el archivo y que ninguna foto visible se repita fuera del pase de portada.
 
 ---
 
@@ -148,6 +159,7 @@ El validador comprueba que cada ruta exista con la misma combinación de mayúsc
 - Carrusel con flechas, indicadores, teclado y scroll táctil.
 - `prefers-reduced-motion` respetado en CSS y en los desplazamientos de JavaScript.
 - Imágenes con `width`/`height` para evitar saltos de layout y `loading="lazy"` fuera del hero.
+- Portada con video local (`muted`, `playsinline`, `preload="metadata"`) y fotos de respaldo.
 - El mapa de Google tiene `title`, `loading="lazy"` y un enlace alternativo de ruta.
 - Sin fuentes externas: se usan pilas del sistema (`Haettenschweiler`/`Arial Narrow`/`Impact` para display y `Segoe UI`/system-ui para texto).
 
@@ -218,7 +230,7 @@ Recomendaciones finales:
 - Horario: **pendiente** (editable en `js/config.js`).
 - WhatsApp: **pendiente** (editable en `js/config.js`).
 - Redes sociales: **pendientes** (editables en `js/config.js`).
-- Eventos: **contenido de referencia**, no fechas reales.
+- Eventos: **La 69 en vivo** y **Tardeo salsero** tienen horario confirmado; las fechas especiales siguen como referencia.
 - Promociones: **sin datos confirmados**.
 - Mapa: **iframe de Google Maps configurado con el pin exacto del local**.
 

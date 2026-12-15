@@ -8,7 +8,7 @@ window.VAR69_DATA = {
   /* -------------------------------------------------------
      CARTELERA
      Campos:
-       filter: "orquesta" | "salsa" | "karaoke" | "especial"
+       filter: "orquesta" | "salsa" | "especial"
        category: etiqueta visible
        title: nombre del evento
        description: texto breve
@@ -27,36 +27,23 @@ window.VAR69_DATA = {
       description:
         "La orquesta de la casa sube al escenario con salsa y cumbia para toda la noche.",
       date: null,
-      dateLabel: "Fecha por confirmar",
-      dayLabel: "Próx.",
+      dateLabel: "6 pm – 2 am",
+      dayLabel: "Lun a Dom",
       accent: "#00DFF0",
-      reference: true,
+      reference: false,
     },
     {
-      id: "noche-salsa-cumbia",
+      id: "tardeo-salsero",
       filter: "salsa",
       category: "Salsa & cumbia",
-      title: "La noche se baila",
+      title: "Tardeo salsero",
       description:
         "Una sesión de salsa y cumbia para los que no se quedan sentados cuando empieza el ritmo.",
       date: null,
-      dateLabel: "Fecha por confirmar",
-      dayLabel: "Próx.",
+      dateLabel: "3 pm – 8 pm",
+      dayLabel: "Sáb a Lun",
       accent: "#D89B45",
-      reference: true,
-    },
-    {
-      id: "karaoke",
-      filter: "karaoke",
-      category: "Karaoke",
-      title: "Micrófono abierto",
-      description:
-        "El despecho se canta en vivo. Pide tu tema, junta valor y que el coro lo ponga la mesa de al lado.",
-      date: null,
-      dateLabel: "Fecha por confirmar",
-      dayLabel: "Próx.",
-      accent: "#A83E35",
-      reference: true,
+      reference: false,
     },
     {
       id: "noche-especial",
