@@ -221,7 +221,7 @@
     var index = 0;
     var timer = null;
     var slideshowStarted = false;
-    var finished = false;
+    var videoActive = false;
 
     function syncBase() {
       images = selectedImages();
@@ -262,17 +262,16 @@
 
     function hideVideo() {
       if (!video) return;
+      videoActive = false;
       video.classList.add("is-hidden");
       video.pause();
       video.removeAttribute("src");
       video.load();
     }
 
-    function finishHero() {
-      if (finished) return;
-      finished = true;
+    function fallbackToSlideshow() {
       hideVideo();
-      startSlideshow();
+      if (!reduceMotion.matches) startSlideshow();
     }
 
     function shouldPlayVideo() {
@@ -286,56 +285,53 @@
     syncBase();
 
     if (!shouldPlayVideo()) {
-      hideVideo();
-      if (!reduceMotion.matches) startSlideshow();
+      fallbackToSlideshow();
       return;
     }
 
     var videoSrc = video.getAttribute("data-hero-video-src");
     if (!videoSrc) {
-      finishHero();
+      fallbackToSlideshow();
       return;
     }
 
-    var fallback = window.setTimeout(finishHero, 12000);
+    var fallback = window.setTimeout(fallbackToSlideshow, 12000);
 
     video.addEventListener("playing", function () {
+      videoActive = true;
       container.classList.add("is-video-playing");
       window.clearTimeout(fallback);
-    });
-
-    video.addEventListener("ended", function () {
-      window.clearTimeout(fallback);
-      finishHero();
+      if (!reduceMotion.matches) startSlideshow();
     });
 
     video.addEventListener("error", function () {
       window.clearTimeout(fallback);
-      finishHero();
+      fallbackToSlideshow();
     });
 
     document.addEventListener("visibilitychange", function () {
-      if (!video || finished) return;
+      if (!video || !videoActive) return;
       if (document.hidden) {
         video.pause();
       } else {
         var playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(function () { finishHero(); });
+          playPromise.catch(function () { fallbackToSlideshow(); });
         }
       }
     });
 
     video.src = videoSrc;
+    video.loop = true;
     video.load();
 
     try {
       var playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(function () { finishHero(); });
+        playPromise.catch(function () { fallbackToSlideshow(); });
       }
     } catch (error) {
-      finishHero();
+      fallbackToSlideshow();
     }
 
     window.addEventListener("pagehide", stopSlideshow);
