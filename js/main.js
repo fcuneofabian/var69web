@@ -221,7 +221,7 @@
     var index = 0;
     var timer = null;
     var slideshowStarted = false;
-    var videoActive = false;
+    var videoPhase = false;
 
     function syncBase() {
       images = selectedImages();
@@ -233,11 +233,16 @@
       }
     }
 
-    function stopSlideshow() {
+    function stopTimer() {
       if (timer) {
-        window.clearInterval(timer);
+        window.clearTimeout(timer);
         timer = null;
       }
+    }
+
+    function stopSlideshow() {
+      stopTimer();
+      slideshowStarted = false;
     }
 
     function showImage(src) {
@@ -252,17 +257,24 @@
     function startSlideshow() {
       if (slideshowStarted || images.length < 2) return;
       slideshowStarted = true;
-      timer = window.setInterval(function () {
-        if (document.hidden) return;
-        syncBase();
-        index = (index + 1) % images.length;
-        showImage(images[index]);
-      }, 6000);
+      (function tick() {
+        timer = window.setTimeout(function () {
+          if (document.hidden) {
+            tick();
+            return;
+          }
+          syncBase();
+          index = (index + 1) % images.length;
+          showImage(images[index]);
+          tick();
+        }, 8000);
+      })();
     }
 
     function hideVideo() {
       if (!video) return;
-      videoActive = false;
+      videoPhase = false;
+      container.classList.remove("is-video-playing");
       video.classList.add("is-hidden");
       video.pause();
       video.removeAttribute("src");
@@ -270,6 +282,7 @@
     }
 
     function fallbackToSlideshow() {
+      stopTimer();
       hideVideo();
       if (!reduceMotion.matches) startSlideshow();
     }
@@ -280,6 +293,39 @@
       if (saveData || slowConnection) return false;
       if (mobile.matches) return false;
       return true;
+    }
+
+    function showVideo() {
+      if (!video || !videoPhase) return;
+      stopTimer();
+      video.classList.remove("is-hidden");
+      video.currentTime = 0;
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () { fallbackToSlideshow(); });
+      }
+    }
+
+    function showImagePhase() {
+      if (!video || !videoPhase) return;
+      container.classList.remove("is-video-playing");
+      video.classList.add("is-hidden");
+      video.pause();
+      syncBase();
+      if (images.length > 1) {
+        index = (index + 1) % images.length;
+        showImage(images[index]);
+      }
+      stopTimer();
+      function resumeVideo() {
+        if (!videoPhase) return;
+        if (document.hidden) {
+          timer = window.setTimeout(resumeVideo, 500);
+          return;
+        }
+        showVideo();
+      }
+      timer = window.setTimeout(resumeVideo, 8000);
     }
 
     syncBase();
@@ -298,10 +344,15 @@
     var fallback = window.setTimeout(fallbackToSlideshow, 12000);
 
     video.addEventListener("playing", function () {
-      videoActive = true;
+      videoPhase = true;
       container.classList.add("is-video-playing");
       window.clearTimeout(fallback);
-      if (!reduceMotion.matches) startSlideshow();
+    });
+
+    video.addEventListener("ended", function () {
+      if (!videoPhase) return;
+      window.clearTimeout(fallback);
+      showImagePhase();
     });
 
     video.addEventListener("error", function () {
@@ -310,10 +361,10 @@
     });
 
     document.addEventListener("visibilitychange", function () {
-      if (!video || !videoActive) return;
+      if (!video || !videoPhase) return;
       if (document.hidden) {
         video.pause();
-      } else {
+      } else if (!video.classList.contains("is-hidden")) {
         var playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(function () { fallbackToSlideshow(); });
@@ -321,8 +372,9 @@
       }
     });
 
+    videoPhase = true;
     video.src = videoSrc;
-    video.loop = true;
+    video.loop = false;
     video.load();
 
     try {
