@@ -100,11 +100,9 @@
   <main id="contenido" tabindex="-1">
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-media" aria-hidden="true" data-hero-media data-hero-images="assets/img/hero-noche.jpg,assets/img/ambiente-salon.jpg,assets/img/despecho-noche.jpg">
-        <img class="hero-media__layer hero-media__layer--base is-active" data-hero-base src="assets/img/hero-noche.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
-        <video class="hero-media__video" data-hero-video muted playsinline preload="metadata" poster="assets/img/hero-noche.jpg">
-          <source src="assets/video/hero.mp4" type="video/mp4" />
-        </video>
+      <div class="hero-media" aria-hidden="true" data-hero-media data-hero-images="assets/img/hero-noche.jpg,assets/img/ambiente-salon.jpg,assets/img/despecho-noche.jpg" data-hero-images-mobile="assets/img/hero-noche-mobile.jpg,assets/img/ambiente-salon-mobile.jpg,assets/img/despecho-noche-mobile.jpg">
+        <img class="hero-media__layer hero-media__layer--base is-active" data-hero-base src="assets/img/hero-noche.jpg" srcset="assets/img/hero-noche-mobile.jpg 960w, assets/img/hero-noche.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
+        <video class="hero-media__video" data-hero-video data-hero-video-src="assets/video/hero.mp4" muted playsinline preload="none" poster="assets/img/hero-noche.jpg"></video>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
 
