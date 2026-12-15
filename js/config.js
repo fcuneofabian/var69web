@@ -23,9 +23,10 @@ window.VAR69_CONFIG = {
   /* Redes sociales oficiales. Pega la URL completa. Las que estén vacías
      no se muestran. */
   socials: {
-    instagram: "",
-    facebook: "",
-    tiktok: "",
+    instagram:
+      "https://www.instagram.com/_elvar69?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==",
+    facebook: "https://www.facebook.com/share/1EEQqczSMJ/?mibextid=wwXIfr",
+    tiktok: "https://www.tiktok.com/@elvar69_?is_from_webapp=1&sender_device=pc",
   },
 
   /* Enlace de Google Maps para "Ver en Google Maps" en el footer. */
