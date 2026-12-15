@@ -667,29 +667,11 @@
     });
 
     var socials = CONFIG.socials || {};
-    var container = $("[data-socials]");
-    if (container) {
-      var html = Object.keys(SOCIAL_ICONS)
-        .filter(function (key) {
-          return Boolean(socials[key]);
-        })
-        .map(function (key) {
-          return (
-            '<a class="social-link" href="' +
-            escapeHtml(socials[key]) +
-            '" target="_blank" rel="noopener noreferrer" aria-label="' +
-            escapeHtml(key.charAt(0).toUpperCase() + key.slice(1) + " de EL VAR 69") +
-            '">' +
-            SOCIAL_ICONS[key] +
-            "</a>"
-          );
-        })
-        .join("");
-      if (html) {
-        container.innerHTML = html;
-        container.hidden = false;
-      }
-    }
+    $$("[data-social-link]").forEach(function (link) {
+      var key = link.getAttribute("data-social-link");
+      var url = String((socials && key && socials[key]) || "").trim();
+      if (url) link.href = url;
+    });
   }
 
   /* ---------------------- Reservas ------------------------- */
